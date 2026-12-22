@@ -81,3 +81,7 @@ sysctl net.bridge.bridge-nf-call-ip6tables
 sysctl net.ipv4.ip_forward
 ```
 전부 1이 뜨면 정상
+
+### 적용 이유
+리눅스 커널의 Linux Bridge는 컨테이너끼리 L2 통신이 가능케 하는 L2 스위치 역할을 한다. 하지만 L2 스위치 역할이다보니 L3단에서 동작하는 iptables, ip6tables이 작동하는데 한계가 존재한다. 해당 작업은 Linux Bridge가 해당 역할도 수행 가능하도록 만들어 좀 더 섬세한 네트워크 설정을 가능하게 만든다.
+
