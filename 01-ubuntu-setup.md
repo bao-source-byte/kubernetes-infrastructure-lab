@@ -27,7 +27,10 @@ vi /etc/fstab
 free -h && swapon --show
 ```
 
-## 2.커널 모듈 활성화
+## 2.커널 모듈 설정
+
+### 작업 대상
+- 모든 노드
 
 ### 작업 절차
 1. 모듈 활성화 여부 확인
@@ -48,3 +51,33 @@ overlay
 br_netfilter
 ```
 
+### overlay란?
+파일시스템 관점에서 서로 다른 컨테이너가 같은 디렉터리를 공유하면서도 독립적으로 작동하는 것처럼 보이게 만드는 기술 (ex): 컨테이너A에서 /etc/passwd 파일을 지운다해도 컨테이너B에서는 멀쩡하게 보인다.
+
+## 커널 파라미터 설정
+
+### 작업 대상
+- 모든 노드
+
+### 작업 절차
+
+1. 커널 파라미터 설정
+```bash
+vi /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables = 1  #브리지 IPv4 패킷을 iptables에서 처리
+net.bridge.bridge-nf-call-ip6tables = 1 #브리지 IPv6 패킷을 ip6tables에서 처리
+net.ipv4.ip_forward = 1 #서로 다른 네트워크 인터페이스끼리 IPv4 패킷 전달 허용
+```
+
+2. 즉시 적용
+```bash
+sysctl --system
+```
+
+3. 적용 결과 확인
+```bash
+sysctl net.bridge.bridge-nf-call-iptables
+sysctl net.bridge.bridge-nf-call-ip6tables
+sysctl net.ipv4.ip_forward
+```
+전부 1이 뜨면 정상
