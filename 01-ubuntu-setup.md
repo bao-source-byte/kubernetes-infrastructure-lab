@@ -27,3 +27,24 @@ vi /etc/fstab
 free -h && swapon --show
 ```
 
+## 2.커널 모듈 활성화
+
+### 작업 절차
+1. 모듈 활성화 여부 확인
+```bash
+lsmod | grep -E 'overlay|br_netfilter'
+```
+
+2. 커널 모듈 활성화
+```bash
+modprobe overlay
+modprobe br_netfilter
+```
+
+3. 재부팅 후에도 유지
+```bash
+vi /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+```
+
