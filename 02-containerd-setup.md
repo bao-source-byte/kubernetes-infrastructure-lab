@@ -12,7 +12,7 @@ apt install -y containerd
 systemctl status containerd
 ```
 
-## 2.설정파일, cgroup, cri 설정
+## 설정파일, cgroup, cri 설정
 
 ### 작업 대상
 - 모든 노드
